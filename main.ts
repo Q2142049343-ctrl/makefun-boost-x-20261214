@@ -35,7 +35,7 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(
   join(outDir, "result.json"),
   JSON.stringify(
-    { count: posts.length, account: handles[0], posts, generatedAt: new Date().toISOString() },
+    { count: posts.length, account: handles[0], posts },
     null,
     2,
   ) + "\n",
