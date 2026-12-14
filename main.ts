@@ -30,7 +30,7 @@ const handles = [...new Set(posts.map((p) => p.split("/")[3]))];
 if (handles.length !== 1) {
   throw new Error(`All posts must come from one X account, got: ${handles.join(", ")}`);
 }
-const outDir = join(root, "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(root, "output");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(
   join(outDir, "result.json"),
