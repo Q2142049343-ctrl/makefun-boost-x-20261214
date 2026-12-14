@@ -26,12 +26,20 @@ function loadPosts(): string[] {
 }
 
 const posts = loadPosts();
+const handles = [...new Set(posts.map((p) => p.split("/")[3]))];
+if (handles.length !== 1) {
+  throw new Error(`All posts must come from one X account, got: ${handles.join(", ")}`);
+}
 const outDir = join(root, "output");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(
   join(outDir, "result.json"),
-  JSON.stringify({ count: posts.length, posts }, null, 2) + "\n",
+  JSON.stringify(
+    { count: posts.length, account: handles[0], posts, generatedAt: new Date().toISOString() },
+    null,
+    2,
+  ) + "\n",
   "utf8",
 );
-console.log(`Validated ${posts.length} post(s) for the make.fun Boost X entry.`);
+console.log(`Validated ${posts.length} post(s) by @${handles[0]} for the make.fun Boost X entry.`);
 for (const post of posts) console.log(`- ${post}`);
